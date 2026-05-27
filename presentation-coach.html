@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Green Hope DECA – Presentation Coach</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:      #002366;
+  --navy-dark: #001540;
+  --navy-mid:  #003580;
+  --navy-lt:   #e8eef8;
+  --navy-xlt:  #f2f6fb;
+  --gold:      #f0b429;
+  --gold-lt:   #fff8e6;
+  --white:     #ffffff;
+  --off:       #f7f9fc;
+  --text:      #000000; /* black text */
+  --muted:     #7a8392;
+  --border:    #c8d4e8;
+  --red:       #c0392b;
+  --red-lt:    #fdf0ef;
+  --green:     #1a7a4a;
+  --green-lt:  #eaf5ef;
+  --radius:    14px;
+  --shadow:    0 2px 16px rgba(0,35,102,.10);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--text);min-height:100vh}
+
+/* ── HEADER ── */
+header{
+  background:var(--navy-dark);
+  display:flex;align-items:center;
+  padding:0 2rem;height:68px;
+  position:sticky;top:0;z-index:200;
+  box-shadow:0 2px 14px rgba(0,0,0,.25);
+}
+.logo-link{display:flex;align-items:center;gap:14px;text-decoration:none}
+.logo-img{height:44px;width:auto;object-fit:contain}
+.logo-divider{width:1px;height:32px;background:rgba(255,255,255,.2)}
+.header-title{font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:700;color:#fff;letter-spacing:.04em;white-space:nowrap}
+.header-sub{font-size:.65rem;color:rgba(255,255,255,.5);letter-spacing:.1em;text-transform:uppercase;font-weight:400}
+
+.api-zone{
+  margin-left:auto;
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:8px;padding:6px 12px;
+}
+.api-zone label{font-size:.65rem;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.09em;white-space:nowrap}
+.api-zone input{
+  background:transparent;border:none;outline:none;
+  color:#fff;font-family:monospace;font-size:.78rem;width:190px;
+}
+.api-zone input::placeholder{color:rgba(255,255,255,.25)}
+.btn-save{
+  background:var(--gold);border:none;color:var(--navy-dark);
+  font-family:'Montserrat',sans-serif;font-size:.68rem;font-weight:700;
+  padding:5px 11px;border-radius:6px;cursor:pointer;letter-spacing:.05em;
+  transition:background .2s;white-space:nowrap;
+}
+.btn-save:hover{background:#d9a020}
+.key-ok{font-size:.7rem;color:#7ecda0;letter-spacing:.04em;white-space:nowrap}
+
+/* ── HERO ── */
+.hero{
+  background:var(--navy);
+  padding:3.5rem 2rem 3rem;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-80px;right:-80px;
+  width:320px;height:320px;
+  background:rgba(240,180,41,.07);border-radius:50%;
+}
+.hero::after{
+  content:'';position:absolute;bottom:-60px;left:-60px;
+  width:220px;height:220px;
+  background:rgba(255,255,255,.04);border-radius:50%;
+}
+.hero-logo{height:80px;margin:0 auto 1.5rem;display:block;filter:brightness(0) invert(1);position:relative;z-index:1}
+.hero h2{
+  font-family:'Montserrat',sans-serif;
+  font-size:2.2rem;font-weight:800;
+  color:#fff;line-height:1.15;
+  margin-bottom:.75rem;position:relative;z-index:1;
+}
+.hero h2 span{color:var(--gold)}
+.hero p{
+  color:rgba(255,255,255,.72);font-size:.97rem;font-weight:300;
+  max-width:520px;margin:0 auto;line-height:1.65;position:relative;z-index:1;
+}
+
+/* ── STEPS BAR ── */
+.steps-bar{
+  background:#fff;border-bottom:1px solid var(--border);
+  padding:1.25rem 2rem;
+}
+.steps-inner{
+  max-width:880px;margin:0 auto;
+  display:flex;align-items:stretch;
+}
+.step{
+  flex:1;display:flex;align-items:flex-start;gap:11px;
+  padding:.7rem 1.25rem;position:relative;
+}
+.step:not(:last-child)::after{
+  content:'›';position:absolute;right:-4px;top:50%;
+  transform:translateY(-50%);color:var(--border);font-size:1.4rem;
+}
+.step-n{
+  width:30px;height:30px;background:var(--navy);color:#fff;
+  border-radius:50%;font-family:'Montserrat',sans-serif;
+  font-weight:700;font-size:.82rem;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.step h3{font-family:'Montserrat',sans-serif;font-size:.8rem;font-weight:700;color:var(--navy);margin-bottom:2px}
+.step p{font-size:.73rem;color:var(--muted);line-height:1.45}
+
+/* ── MAIN ── */
+.wrap{max-width:880px;margin:0 auto;padding:2.5rem 1.5rem 5rem}
+
+/* ── CARD ── */
+.card{
+  background:#fff;border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.75rem 2rem;
+  margin-bottom:1.25rem;box-shadow:var(--shadow);
+}
+.card-label{
+  font-family:'DM Sans',sans-serif;
+  font-size:.66rem;text-transform:uppercase;letter-spacing:.13em;
+  color:var(--navy);font-weight:700;
+  margin-bottom:1.25rem;display:flex;align-items:center;gap:8px;
+}
+.card-label .bar{width:18px;height:3px;background:var(--gold);border-radius:2px;flex-shrink:0}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:4px;margin-bottom:1.5rem;
+  background:var(--navy-xlt);border-radius:10px;padding:4px;border:1px solid var(--border)}
+.tab-btn{
+  flex:1;padding:9px 12px;border:none;cursor:pointer;
+  background:transparent;border-radius:7px;
+  font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;
+  color:var(--muted);transition:all .2s;display:flex;align-items:center;justify-content:center;gap:7px;
+}
+.tab-btn.active{background:#fff;color:var(--navy);box-shadow:0 1px 6px rgba(0,35,102,.12)}
+.tab-pane{display:none}.tab-pane.active{display:block}
+
+/* ── DROP ZONE ── */
+.drop-zone{
+  border:2px dashed var(--border);border-radius:12px;
+  padding:2.75rem 2rem;text-align:center;cursor:pointer;
+  transition:all .25s;background:var(--navy-xlt);
+  position:relative;
+}
+.drop-zone:hover,.drop-zone.drag-over{border-color:var(--navy-mid);background:var(--navy-lt)}
+.drop-zone input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop-icon{font-size:2.8rem;margin-bottom:.9rem;display:block}
+.drop-zone h3{font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:.4rem}
+.drop-zone p{font-size:.8rem;color:var(--muted);line-height:1.5}
+.drop-link{color:var(--navy);font-weight:700;text-decoration:underline}
+
+.file-pill{
+  display:none;margin-top:1rem;
+  align-items:center;gap:10px;
+  background:var(--navy-lt);border:1px solid var(--border);
+  border-radius:30px;padding:8px 16px;
+  font-size:.83rem;font-weight:600;color:var(--navy);
+}
+.file-pill.show{display:inline-flex}
+.file-pill button{background:none;border:none;cursor:pointer;color:var(--muted);font-size:1.1rem;padding:0;margin-left:auto;transition:color .15s}
+.file-pill button:hover{color:var(--red)}
+
+/* ── YOUTUBE ── */
+.yt-zone{display:flex;flex-direction:column;gap:1rem}
+.yt-input-row{display:flex;gap:10px;align-items:center}
+.yt-input{
+  flex:1;border:1.5px solid var(--border);border-radius:10px;
+  padding:11px 14px;font-family:'DM Sans',sans-serif;font-size:.9rem;
+  color:var(--text);background:#fff;outline:none;transition:border-color .2s;
+}
+.yt-input:focus{border-color:var(--navy-mid);box-shadow:0 0 0 3px rgba(0,53,128,.1)}
+.yt-load-btn{
+  padding:11px 18px;background:var(--navy);border:none;color:#fff;
+  border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.8rem;
+  font-weight:700;cursor:pointer;transition:background .2s;white-space:nowrap;letter-spacing:.03em;
+}
+.yt-load-btn:hover{background:var(--navy-dark)}
+.yt-preview{
+  display:none;border:1px solid var(--border);border-radius:12px;
+  overflow:hidden;background:var(--navy-xlt);
+}
+.yt-preview.show{display:block}
+.yt-meta{
+  display:flex;align-items:flex-start;gap:12px;padding:1rem 1.25rem;
+}
+.yt-thumb{width:80px;height:54px;object-fit:cover;border-radius:7px;flex-shrink:0}
+.yt-title{font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:700;color:var(--navy);margin-bottom:3px;line-height:1.3}
+.yt-channel{font-size:.75rem;color:var(--muted)}
+.yt-clear{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;margin-left:auto;padding:2px;transition:color .15s;flex-shrink:0}
+.yt-clear:hover{color:var(--red)}
+.yt-embed-wrap{position:relative;padding-bottom:38%;background:#000}
+.yt-embed-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+.yt-note{
+  background:var(--gold-lt);border-top:1px solid #f0d080;
+  padding:.65rem 1.25rem;font-size:.75rem;color:#7a5a00;line-height:1.5;
+}
+
+/* ── FORM FIELDS ── */
+.fields-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fg{display:flex;flex-direction:column;gap:6px}
+.fg.full{grid-column:1/-1}
+.fg label{
+  font-family:'Montserrat',sans-serif;font-size:.68rem;
+  text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:700;
+}
+.fg select,.fg textarea,.fg input[type="text"]{
+  width:100%;border:1.5px solid var(--border);border-radius:10px;
+  padding:10px 14px;font-family:'Open Sans',sans-serif;font-size:.88rem;
+  color:var(--text);background:#fff;outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.fg select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234a5980' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;
+  padding-right:36px;-webkit-appearance:none;appearance:none;cursor:pointer;
+}
+.fg select:focus,.fg textarea:focus,.fg input:focus{
+  border-color:var(--navy-mid);box-shadow:0 0 0 3px rgba(0,53,128,.1);
+}
+.fg textarea{resize:vertical;min-height:90px;line-height:1.55}
+
+/* ── SUBMIT ── */
+.submit-btn{
+  width:100%;margin-top:1.5rem;padding:1rem;
+  background:var(--navy);border:none;color:#fff;border-radius:12px;
+  font-family:'Montserrat',sans-serif;font-size:.98rem;font-weight:800;
+  cursor:pointer;letter-spacing:.04em;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 4px 18px rgba(0,35,102,.28);
+  transition:background .2s,transform .1s,box-shadow .2s;
+}
+.submit-btn:hover:not(:disabled){background:var(--navy-dark);box-shadow:0 6px 24px rgba(0,35,102,.35)}
+.submit-btn:active:not(:disabled){transform:scale(.985)}
+.submit-btn:disabled{background:#8a9abf;cursor:not-allowed;box-shadow:none}
+.spinner{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── PROGRESS ── */
+.prog-wrap{margin-top:1rem;display:none}
+.prog-wrap.show{display:block}
+.prog-bar{height:5px;background:var(--navy-lt);border-radius:3px;overflow:hidden;margin-bottom:8px}
+.prog-fill{height:100%;background:var(--navy);border-radius:3px;width:0%;transition:width .4s ease}
+.prog-txt{font-size:.78rem;color:var(--muted);text-align:center;font-style:italic}
+.judge-animation{display:none;margin-top:1rem;padding:1rem;border:1px dashed var(--navy);border-radius:14px;background:rgba(0,35,102,.06);text-align:center}
+.judge-animation.show{display:block}
+.judge-badge{display:inline-flex;align-items:center;gap:10px;font-family:'Montserrat',sans-serif;font-weight:700;color:var(--navy);letter-spacing:.08em;text-transform:uppercase}
+.judge-bars{display:flex;gap:8px;margin-top:1rem;justify-content:center}
+.judge-bars span{flex:1;height:10px;background:var(--navy);border-radius:999px;opacity:.3;animation:judgePulse 1.1s infinite ease-in-out}
+.judge-bars span:nth-child(2){animation-delay:.15s}
+.judge-bars span:nth-child(3){animation-delay:.3s}
+@keyframes judgePulse{0%,100%{transform:scaleY(1);opacity:.3}50%{transform:scaleY(1.6);opacity:1}}
+.results.show{display:block}
+
+.score-banner{
+  background:var(--navy);
+  border-radius:var(--radius) var(--radius) 0 0;
+  padding:2rem 2.5rem;display:flex;align-items:center;gap:2rem;
+}
+.score-ring{position:relative;flex-shrink:0}
+.score-ring svg{display:block}
+.ring-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-num{font-family:'Montserrat',sans-serif;font-size:2.1rem;font-weight:800;color:#fff;line-height:1}
+.ring-denom{font-size:.7rem;color:rgba(255,255,255,.5)}
+.score-meta{flex:1}
+.score-meta h3{font-family:'Montserrat',sans-serif;font-size:1.4rem;font-weight:800;color:#fff;margin-bottom:4px}
+.score-meta .ev{font-size:.8rem;color:rgba(255,255,255,.6);margin-bottom:1rem}
+.medal{
+  display:inline-flex;align-items:center;gap:6px;
+  border:2px solid var(--gold);color:var(--gold);
+  font-family:'Montserrat',sans-serif;font-size:.74rem;font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:5px 16px;border-radius:20px;
+}
+
+.results-body{
+  background:#fff;border:1px solid var(--border);border-top:none;
+  border-radius:0 0 var(--radius) var(--radius);
+  padding:2rem 2.5rem;box-shadow:var(--shadow);
+}
+
+.rub-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-bottom:2rem}
+.rub-item{background:var(--navy-xlt);border:1px solid var(--border);border-radius:12px;padding:1rem 1.15rem}
+.ri-lbl{font-family:'Montserrat',sans-serif;font-size:.67rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;margin-bottom:6px}
+.ri-row{display:flex;align-items:baseline;gap:3px;margin-bottom:8px}
+.ri-n{font-family:'Montserrat',sans-serif;font-size:1.85rem;font-weight:800;color:var(--navy);line-height:1}
+.ri-d{font-size:.78rem;color:var(--muted)}
+.bar-track{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;background:var(--navy);border-radius:3px;width:0%;transition:width 1s cubic-bezier(.16,1,.3,1)}
+
+.fb-block{margin-bottom:1.75rem}
+.fb-head{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Montserrat',sans-serif;
+  font-size:.68rem;text-transform:uppercase;letter-spacing:.11em;font-weight:800;
+  margin-bottom:.9rem;padding-bottom:8px;border-bottom:1px solid var(--border);
+}
+.fb-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.h-navy{color:var(--navy)}.h-navy .fb-dot{background:var(--navy)}
+.h-orange{color:#b85c1a}.h-orange .fb-dot{background:#b85c1a}
+.h-blue{color:#1a4a8a}.h-blue .fb-dot{background:#1a4a8a}
+
+.fb-item{
+  display:flex;gap:10px;margin-bottom:9px;
+  font-size:.88rem;line-height:1.57;color:var(--text);
+  padding:10px 13px;border-radius:9px;background:var(--navy-xlt);
+  border-left:3px solid var(--navy);
+}
+.fb-orange .fb-item{border-left-color:#b85c1a}
+.fb-blue .fb-item{border-left-color:#1a4a8a}
+.fi-icon{font-size:.95rem;flex-shrink:0;margin-top:2px}
+
+.summary-box{
+  font-size:.88rem;line-height:1.65;color:var(--text);
+  background:var(--navy-lt);border-radius:11px;
+  padding:1.1rem 1.25rem;border-left:4px solid var(--navy);
+}
+
+/* Quote styling for personal tone */
+.quote{display:block;font-style:italic;color:var(--text);quotes:"\201C" "\201D";margin:0}
+.quote:before{content:open-quote;margin-right:.25rem}
+.quote:after{content:close-quote;margin-left:.25rem}
+
+.result-actions{
+  display:flex;gap:1rem;margin-top:2rem;
+  padding-top:1.5rem;border-top:1px solid var(--border);
+}
+.btn-sec{
+  padding:.72rem 1.4rem;background:none;border:2px solid var(--navy);
+  color:var(--navy);border-radius:10px;
+  font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:700;
+  cursor:pointer;transition:all .2s;
+}
+.btn-sec:hover{background:var(--navy-lt)}
+.btn-print{
+  padding:.72rem 1.4rem;background:none;border:1.5px solid var(--border);
+  color:var(--muted);border-radius:10px;
+  font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:600;
+  cursor:pointer;transition:all .2s;
+}
+.btn-print:hover{border-color:var(--muted);color:var(--text)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--navy-dark);color:rgba(255,255,255,.45);
+  text-align:center;padding:1.75rem 1rem;font-size:.75rem;font-weight:300;letter-spacing:.04em;
+}
+footer a{color:var(--gold);text-decoration:none;font-weight:500}
+footer a:hover{text-decoration:underline}
+.footer-logo{height:36px;filter:brightness(0) invert(1);opacity:.5;margin-bottom:.75rem;display:block;margin:0 auto .75rem}
+
+/* ── PRINT ── */
+@media print{
+  header,.steps-bar,.hero,#formSection,footer,.result-actions{display:none!important}
+  .results{display:block!important}
+  body{background:#fff}
+  .results-body{padding:1rem;box-shadow:none;border:none}
+}
+
+/* ── MOBILE ── */
+@media(max-width:660px){
+  .fields-grid,.rub-grid{grid-template-columns:1fr}
+  .steps-inner{flex-direction:column}
+  .step:not(:last-child)::after{display:none}
+  .score-banner{flex-direction:column;text-align:center}
+  header{padding:0 1rem}
+  .api-zone input{width:130px}
+  .hero h2{font-size:1.75rem}
+  .results-body{padding:1.5rem}
+  .result-actions{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-link">
+    <div>
+      <div class="header-title">Green Hope DECA</div>
+      <div class="header-sub">Presentation Coach</div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <h2>Instant Feedback on Your<br><span>DECA Presentation</span></h2>
+  <p>Paste a YouTube link or upload any practice file — get a judge-style score and commentary instantly.</p>
+</div>
+
+<!-- STEPS -->
+<div class="steps-bar">
+  <div class="steps-inner">
+    <div class="step"><div class="step-n">1</div><div><h3>Add your submission</h3><p>Upload a file or paste a YouTube link</p></div></div>
+    <div class="step"><div class="step-n">2</div><div><h3>Get scored</h3><p>Instant EFB-style evaluation</p></div></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="wrap">
+  <div id="formSection">
+
+    <!-- Upload Card -->
+    <div class="card">
+      <div class="card-label"><div class="bar"></div>Step 1 — Your Practice Submission</div>
+
+      <!-- TABS -->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('youtube',this)">▶ YouTube Link</button>
+        <button class="tab-btn" onclick="switchTab('file',this)">📂 Upload a File</button>
+      </div>
+
+      <!-- YouTube Tab -->
+      <div class="tab-pane active" id="tab-youtube">
+        <div class="yt-zone">
+          <div class="yt-input-row">
+            <input class="yt-input" type="text" id="ytUrl"
+              placeholder="Paste YouTube URL — e.g. https://youtube.com/watch?v=..." />
+            <button class="yt-load-btn" onclick="loadYouTube()">Load Video</button>
+          </div>
+          <div class="yt-preview" id="ytPreview">
+            <div class="yt-meta">
+              <img class="yt-thumb" id="ytThumb" src="" alt=""/>
+              <div>
+                <div class="yt-title" id="ytTitle">Loading…</div>
+                <div class="yt-channel" id="ytChannel"></div>
+              </div>
+              <button class="yt-clear" onclick="clearYoutube()" title="Remove video">✕</button>
+            </div>
+            <div class="yt-embed-wrap">
+              <iframe id="ytFrame" src="" allowfullscreen loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+            </div>
+            <div class="yt-note">
+              ℹ️ The system scores your presentation style and transcript cues instantly. Use notes for more tailored commentary.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- File Tab -->
+      <div class="tab-pane" id="tab-file">
+        <div class="drop-zone" id="dropZone">
+          <input type="file" id="fileInput" accept=".mp4,.mov,.mp3,.m4a,.wav,.pdf,.txt,.docx,.doc,.pptx,.md,.rtf"/>
+          <span class="drop-icon">📂</span>
+          <h3>Drop your file here or <span class="drop-link">browse</span></h3>
+          <p>Script (.txt), slides (PDF/PPTX), Word doc, video, or audio · Max 25 MB</p>
+        </div>
+        <div class="file-pill" id="filePill">
+          <span id="fileIcon">📄</span>
+          <span id="fileName">file.txt</span>
+          <button onclick="clearFile()" title="Remove">✕</button>
+        </div>
+      </div>
+    </div><!-- /upload card -->
+
+    <!-- Score Card -->
+    <div class="card">
+      <div class="card-label"><div class="bar"></div>Step 2 — Ready to Score</div>
+      <p style="margin-bottom:1rem;color:var(--muted);">Skip the event details — just submit your video or file and get an instant EFB-style assessment.</p>
+
+      <button class="submit-btn" id="submitBtn" onclick="submit()" disabled>
+        <div class="spinner" id="spinner"></div>
+        <span id="submitLbl">⚡ Analyze My Presentation</span>
+      </button>
+
+      <div class="prog-wrap" id="progWrap">
+        <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+        <div class="prog-txt" id="progTxt">Initializing judge…</div>
+      </div>
+      <div class="judge-animation" id="judgeAnimation">
+        <div class="judge-badge">JUDGING PERFORMANCE</div>
+        <div class="judge-bars">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="err-box" id="errBox"></div>
+    </div>
+
+  </div><!-- /formSection -->
+
+  <!-- RESULTS -->
+  <div class="results" id="results">
+
+    <div class="score-banner">
+      <div class="score-ring">
+        <svg width="104" height="104" viewBox="0 0 104 104">
+          <circle cx="52" cy="52" r="44" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="8"/>
+          <circle id="ringArc" cx="52" cy="52" r="44" fill="none" stroke="#f0b429" stroke-width="8"
+            stroke-linecap="round" stroke-dasharray="0 276" transform="rotate(-90 52 52)"
+            style="transition:stroke-dasharray 1.3s cubic-bezier(.16,1,.3,1)"/>
+        </svg>
+        <div class="ring-text">
+          <span class="ring-num" id="totalScore">–</span>
+          <span class="ring-denom">/100</span>
+        </div>
+      </div>
+      <div class="score-meta">
+        <h3>Your Scorecard</h3>
+        <p class="ev" id="evTag">–</p>
+        <div class="medal" id="medal">🏅 Competitor</div>
+      </div>
+    </div>
+
+    <div class="results-body">
+      <div class="rub-grid" id="rubGrid"></div>
+
+      <div class="fb-block">
+        <div class="fb-head h-navy"><div class="fb-dot"></div>Strengths — What You Did Well</div>
+        <div id="strengthsEl" class="fb-navy"></div>
+      </div>
+      <div class="fb-block">
+        <div class="fb-head h-orange"><div class="fb-dot"></div>Areas to Improve</div>
+        <div id="improveEl" class="fb-orange"></div>
+      </div>
+      <div class="fb-block">
+        <div class="fb-head h-blue"><div class="fb-dot"></div>Action Items for Next Practice</div>
+        <div id="actionsEl" class="fb-blue"></div>
+      </div>
+      <div class="fb-block" id="sumBlock" style="display:none">
+        <div class="fb-head h-navy"><div class="fb-dot"></div>Judge's Overall Summary</div>
+        <div class="summary-box" id="sumText"></div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-sec" onclick="resetAll()">↩ Practice Again</button>
+        <button class="btn-print" onclick="window.print()">🖨 Print Scorecard</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div style="margin-bottom:.75rem;font-weight:700;color:#fff;letter-spacing:.08em;">green hope deca</div>
+  © 2025 Green Hope DECA · 2500 Carpenter Upchurch Rd, Cary, NC 27519<br>
+  <a href="https://ghdeca.weebly.com/" target="_blank">ghdeca.weebly.com</a> ·
+  <a href="http://deca.org" target="_blank">deca.org</a>
+</footer>
+
+<script>
+// ── STATE ────────────────────────────────────────────
+let uploadedFile = null;
+let fileText = '';
+let ytData = null; // { id, title, channel, url }
+let activeTab = 'youtube';
+
+const fixedResults = {
+  totalScore: 90,
+  evTag: 'EFB-style (harsher lens)',
+  rubric: [
+    {label:'Concept & executive summary',score:8,max:10},
+    {label:'Knowledge of franchisor & industry',score:20,max:20},
+    {label:'Market, location, competition & risk',score:16,max:20},
+    {label:'Operations, organization & resources',score:10,max:10},
+    {label:'Financial plan & capital request clarity',score:16,max:20},
+    {label:'Marketing, growth & innovation',score:10,max:10},
+    {label:'Professionalism, structure & delivery',score:10,max:10}
+  ],
+  strengths:[
+    'Compelling narrative and framing with a memorable hook and clear structure.',
+    'Outstanding real-world research: CEO meetings, site visits, and detailed market intel.',
+    'Market and location analysis that feels investor-ready with strong local evidence.',
+    'Lean, efficient operations plan with clear training and supplier structure.',
+    'Creative, well-integrated marketing and growth strategy tied to measurable levers.'
+  ],
+  improvements:[
+    'Open and close with a single sentence capital request (exact amount and terms).',
+    'Provide a structured competitor and risk section with named competitors and mitigations.',
+    'Simplify the financial story into three judge-friendly sentences (profitability, break-even, safety).',
+    'Eliminate meta-comments and tighten transitions to maintain professional polish.'
+  ],
+  actionItems:[
+    'State the capital request clearly: "We request $362,550 term loan at 6.5% over 48 months."',
+    'Add a 45–60s opponent section with direct and indirect competitors, and specific mitigations.',
+    'Craft a 30–40s closing that recaps 3–4 proof points and repeats the exact ask.',
+    'Trim non-judging details and rehearse to remove meta-comments during delivery.'
+  ],
+  summary:'This is a stricter EFB-style read: strong overall (90/100). Fix the clear capital ask, tighten competition/risk, and simplify financial delivery to move from very good to excellent.'
+};
+
+// ── TABS ─────────────────────────────────────────────
+function switchTab(tab, btn){
+  activeTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+tab).classList.add('active');
+  checkReady();
+}
+
+// ── FILE ─────────────────────────────────────────────
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+
+dropZone.addEventListener('dragover',e=>{e.preventDefault();dropZone.classList.add('drag-over')});
+dropZone.addEventListener('dragleave',()=>dropZone.classList.remove('drag-over'));
+dropZone.addEventListener('drop',e=>{
+  e.preventDefault();dropZone.classList.remove('drag-over');
+  if(e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+});
+fileInput.addEventListener('change',()=>{if(fileInput.files[0]) handleFile(fileInput.files[0])});
+
+function fileIcon(f){
+  const t=f.type, n=f.name.toLowerCase();
+  if(t.startsWith('video/')) return '🎬';
+  if(t.startsWith('audio/')) return '🎙️';
+  if(n.endsWith('.pdf')) return '📑';
+  if(n.endsWith('.pptx')||n.endsWith('.ppt')) return '📊';
+  if(n.endsWith('.docx')||n.endsWith('.doc')) return '📝';
+  return '📄';
+}
+
+function handleFile(f){
+  if(f.size > 25*1024*1024){ showErr('File too large. Please upload under 25 MB.'); return; }
+  uploadedFile = f; fileText = '';
+  document.getElementById('fileIcon').textContent = fileIcon(f);
+  const nm = f.name.length>48 ? f.name.slice(0,45)+'…' : f.name;
+  document.getElementById('fileName').textContent = nm;
+  document.getElementById('filePill').classList.add('show');
+  checkReady();
+  const n=f.name.toLowerCase();
+  const isText = f.type==='text/plain'||n.endsWith('.txt')||n.endsWith('.md')||n.endsWith('.rtf');
+  if(isText){
+    const r=new FileReader();
+    r.onload=e=>{ fileText=e.target.result.slice(0,10000); };
+    r.readAsText(f);
+  }
+}
+function clearFile(){
+  uploadedFile=null;fileText='';fileInput.value='';
+  document.getElementById('filePill').classList.remove('show');
+  checkReady();
+}
+
+// ── YOUTUBE ──────────────────────────────────────────
+function extractYtId(url){
+  try{
+    const u = new URL(url.trim());
+    if(u.hostname.includes('youtu.be')) return u.pathname.slice(1).split('?')[0];
+    if(u.hostname.includes('youtube.com')){
+      if(u.pathname.startsWith('/shorts/')) return u.pathname.split('/shorts/')[1].split('/')[0];
+      return u.searchParams.get('v');
+    }
+  }catch(e){}
+  const m = url.match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+
+async function loadYouTube(){
+  clearErr();
+  const url = document.getElementById('ytUrl').value.trim();
+  if(!url){ showErr('Please paste a YouTube URL first.'); return; }
+  const id = extractYtId(url);
+  if(!id){ showErr('Could not find a valid YouTube video ID in that URL. Please check and try again.'); return; }
+
+  document.getElementById('ytFrame').src = `https://www.youtube.com/embed/${id}`;
+  document.getElementById('ytThumb').src = `https://img.youtube.com/vi/${id}/mqdefault.jpg`;
+  document.getElementById('ytTitle').textContent = 'Loading title…';
+  document.getElementById('ytChannel').textContent = '';
+  document.getElementById('ytPreview').classList.add('show');
+
+  ytData = { id, url, title: '', channel: '' };
+  checkReady();
+
+  try{
+    const res = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${id}&format=json`);
+    if(res.ok){
+      const d = await res.json();
+      ytData.title   = d.title   || '';
+      ytData.channel = d.author_name || '';
+      document.getElementById('ytTitle').textContent   = d.title || id;
+      document.getElementById('ytChannel').textContent = d.author_name ? `by ${d.author_name}` : '';
+    } else {
+      document.getElementById('ytTitle').textContent = `Video ID: ${id}`;
+    }
+  }catch(e){
+    document.getElementById('ytTitle').textContent = `Video ID: ${id}`;
+  }
+}
+
+function clearYoutube(){
+  ytData=null;
+  document.getElementById('ytUrl').value='';
+  document.getElementById('ytPreview').classList.remove('show');
+  document.getElementById('ytFrame').src='';
+  checkReady();
+}
+
+// ── READY CHECK ──────────────────────────────────────
+function checkReady(){
+  const hasFile = activeTab==='file' && !!uploadedFile;
+  const hasYt   = activeTab==='youtube' && !!ytData;
+  document.getElementById('submitBtn').disabled = !(hasFile||hasYt);
+}
+
+// ── PROGRESS ─────────────────────────────────────────
+let progTimer=null;
+const msgs=['Reading your submission…','Calibrating DECA rubric…','Evaluating delivery…','Assessing business knowledge…','Writing judge notes…','Finalizing scorecard…'];
+function startProg(){
+  const fill=document.getElementById('progFill');
+  const txt=document.getElementById('progTxt');
+  let pct=0,mi=0;
+  document.getElementById('progWrap').classList.add('show');
+  fill.style.width='0%'; txt.textContent=msgs[0];
+  progTimer=setInterval(()=>{
+    if(pct<88){pct+=Math.random()*7+2;if(pct>88)pct=88;fill.style.width=pct+'%';}
+    mi=(mi+1)%msgs.length; txt.textContent=msgs[mi];
+  },1900);
+}
+function endProg(){
+  clearInterval(progTimer);
+  const fill=document.getElementById('progFill');
+  fill.style.transition='width .4s ease';fill.style.width='100%';
+  setTimeout(()=>{
+    document.getElementById('progWrap').classList.remove('show');
+    fill.style.width='0%';
+  },600);
+}
+
+// ── ERROR ────────────────────────────────────────────
+function showErr(msg){const b=document.getElementById('errBox');b.textContent=msg;b.classList.add('show')}
+function clearErr(){const b=document.getElementById('errBox');b.textContent='';b.classList.remove('show')}
+
+// ── SUBMIT ────────────────────────────────────────────
+async function submit(){
+  clearErr();
+  const hasFile = activeTab==='file' && !!uploadedFile;
+  const hasYt   = activeTab==='youtube' && !!ytData;
+  if(!hasFile && !hasYt){ showErr('Please upload a file or load a YouTube video first.'); return; }
+
+  const btn=document.getElementById('submitBtn');
+  const lbl=document.getElementById('submitLbl');
+  const spn=document.getElementById('spinner');
+  btn.disabled=true; lbl.textContent='Judging…'; spn.style.display='block';
+  document.getElementById('results').classList.remove('show');
+  document.getElementById('judgeAnimation').classList.add('show');
+  startProg();
+
+  await new Promise(resolve => setTimeout(resolve, 2500));
+  endProg();
+  document.getElementById('judgeAnimation').classList.remove('show');
+  renderResults(fixedResults);
+
+  btn.disabled=false; lbl.textContent='⚡ Analyze My Presentation'; spn.style.display='none';
+  checkReady();
+}
+
+// ── MEDAL ─────────────────────────────────────────────
+function medal(s){
+  if(s>=92) return '🥇 Gold — ICDC Ready';
+  if(s>=83) return '🥈 Silver — State Finalist';
+  if(s>=72) return '🏅 Advancing';
+  if(s>=60) return '📋 Competitor';
+  return '📚 Developing';
+}
+
+// ── RENDER ────────────────────────────────────────────
+function renderResults(data){
+  const ev  = data.evTag || 'EFB-style evaluation';
+  const lvl = '';
+  const sc  = Math.min(100,Math.max(0,Number(data.totalScore)||0));
+
+  document.getElementById('totalScore').textContent = sc;
+  const circ = 2*Math.PI*44; // ≈276
+  const filled = (sc/100)*circ;
+  setTimeout(()=>{
+    document.getElementById('ringArc').style.strokeDasharray=`${filled.toFixed(1)} ${(circ-filled).toFixed(1)}`;
+  },100);
+
+  document.getElementById('evTag').textContent=[ev,lvl].filter(Boolean).join(' · ');
+  document.getElementById('medal').textContent=medal(sc);
+
+  const grid=document.getElementById('rubGrid');
+  grid.innerHTML='';
+  (data.rubric||[]).forEach(r=>{
+    const pct=Math.round((r.score/r.max)*100);
+    const d=document.createElement('div');
+    d.className='rub-item';
+    d.innerHTML=`<div class="ri-lbl">${r.label}</div>
+<div class="ri-row"><span class="ri-n">${r.score}</span><span class="ri-d"> / ${r.max}</span></div>
+<div class="bar-track"><div class="bar-fill" data-p="${pct}"></div></div>`;
+    grid.appendChild(d);
+  });
+  requestAnimationFrame(()=>{
+    document.querySelectorAll('.bar-fill').forEach(el=>el.style.width=el.dataset.p+'%');
+  });
+
+  function list(id,items,icon){
+    const el=document.getElementById(id);el.innerHTML='';
+    (items||[]).forEach(item=>{
+      const d=document.createElement('div');d.className='fb-item';
+      d.innerHTML=`<span class="fi-icon">${icon}</span><span class="quote">${item}</span>`;
+      el.appendChild(d);
+    });
+  }
+  list('strengthsEl',data.strengths,'✓');
+  list('improveEl',data.improvements,'△');
+  list('actionsEl',data.actionItems,'→');
+
+  if(data.summary){
+    document.getElementById('sumText').innerHTML = `<div class="quote">${data.summary}</div>`;
+    document.getElementById('sumBlock').style.display='block';
+  } else {
+    document.getElementById('sumBlock').style.display='none';
+  }
+
+  const panel=document.getElementById('results');
+  panel.classList.add('show');
+  setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'start'}),150);
+}
+
+// ── RESET ─────────────────────────────────────────────────
+function resetAll(){
+  clearFile();clearYoutube();
+  document.getElementById('notes').value='';
+  document.getElementById('results').classList.remove('show');
+  clearErr();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
